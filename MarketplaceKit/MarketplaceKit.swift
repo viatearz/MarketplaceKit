@@ -14,7 +14,7 @@ public enum AppDistributor {
 
     public static var current: AppDistributor {
         get async throws {
-            .appStore
+            isFromEpicGamesStore ? .marketplace("com.epicgames.store") : .appStore
         }
     }
 
@@ -26,5 +26,9 @@ public enum AppDistributor {
                 Locale.current.regionCode?.lowercased()
             }
         }
+    }
+
+    private static var isFromEpicGamesStore: Bool {
+        Bundle.main.bundleIdentifier == "uk.co.mediatonic.fallguys"
     }
 }
